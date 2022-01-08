@@ -46,7 +46,7 @@ Once the options are set on your server container(s), you will want to add anoth
 
 The service should always depend on all the bedrock servers listed in your `docker-compose.yml` file. We want to let the minecraft servers start before taking a backup on launch. It is recommended to set `container_name` for each server that will be backed up for ease of configuration later.
 
-In most cases, you only need to configure the timezone for the container, but there are more variables available. [A full list is available here](https://github.com/Kaiede/docker-minecraft-bedrock-backup/wiki/Docker-Variables).
+In most cases, you only need to configure the timezone for the container, but there are more variables available. [A full list is available here](Docker-Variables).
 
 * `TZ`: This sets the timezone. It is optional, but it will use GMT if not set.
 
@@ -63,11 +63,11 @@ Currently, `tty: true` is required to get the full logs from the service.
 
 In many cases, the default behavior of having the user and group set from your `/backups` folder will work fine and is recommended. In this case, the backups folder should be owned by an account with the ability to attach to docker containers, and be part of the docker group (ex. `me:docker`)
 
-See [Permissions](https://github.com/Kaiede/docker-minecraft-bedrock-backup/wiki/Permissions) for more details.
+See [Permissions](Permissions) for more details.
 
 ### Configure Backup Service
 
-Inside your backups folder, you will need to create a `config.yml` file. A quick overview is below, while [more detail is available here](https://github.com/Kaiede/docker-minecraft-bedrock-backup/wiki/Configuration-File)
+Inside your backups folder, you will need to create a `config.yml` file. A quick overview is below, while [more detail is available here](Configuration-File)
 
 > NOTE: The previous JSON format is still supported in backwards-compatibility, but it is recommended to switch to using YAML, which is more readable
 
@@ -91,9 +91,9 @@ Make sure to put each server under the correct heading, as doing live backups is
 
 > NOTE: The previous "servers" list is supported via backwards-compatibility, but has been deprecated. It's recommended you update to using the containers structure instead.
 
-The schedule section is how you define the triggers that cause the service to backup your worlds. The simplest schedule is to just backup on an `interval`. This can be set to be in terms of seconds, minutes or hours. So `600s`, `60m` or `3h` are all valid ways to specify the interval. Other triggers can be a specific time of day, or player logins and logouts. A full set of details on scheduling options are [available here](https://github.com/Kaiede/docker-minecraft-bedrock-backup/wiki/Configuration-File#schedule) 
+The schedule section is how you define the triggers that cause the service to backup your worlds. The simplest schedule is to just backup on an `interval`. This can be set to be in terms of seconds, minutes or hours. So `600s`, `60m` or `3h` are all valid ways to specify the interval. Other triggers can be a specific time of day, or player logins and logouts. A full set of details on scheduling options are [available here](Configuration-File#schedule) 
 
-The basic trim settings above will keep backups for 14 days, only keep 1 backup per day after 2 days, and always keep a minimum of 2 backups per world. Trimming is [discussed in detail here](https://github.com/Kaiede/docker-minecraft-bedrock-backup/wiki/Configuration-File). 
+The basic trim settings above will keep backups for 14 days, only keep 1 backup per day after 2 days, and always keep a minimum of 2 backups per world. Trimming is [discussed in detail here](Configuration-File). 
 
 ### Run
 
