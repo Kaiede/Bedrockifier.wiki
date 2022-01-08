@@ -101,4 +101,4 @@ Run `docker-compose up` once the above steps are done to verify via the console 
 
 ### Restoring Backups
 
-See [Restoring Backups](https://github.com/Kaiede/docker-minecraft-bedrock-backup/wiki/Restoring-Backups)
+See [Restoring Backups](Restoring-Backups)
