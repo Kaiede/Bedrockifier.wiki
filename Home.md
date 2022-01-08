@@ -1,4 +1,4 @@
-There's a couple of steps required to properly configure this service, since it integrates with both docker and the minecraft server containers you are running. You can find a full example of the configuration files in the `Examples` folder on GitHub. 
+There's a couple of steps required to properly configure this service, since it integrates with both docker and the minecraft server containers you are running. You can find a full example of the configuration files in the `Docker/Examples` folder on GitHub. 
 
 * [Note File Locations](#note-file-locations)
 * [Setup docker-compose.yml](#configure-docker-compose-file)
