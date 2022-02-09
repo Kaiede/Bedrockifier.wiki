@@ -2,7 +2,7 @@ Bedrockifier doesn't handle uploading files to cloud services for you, instead f
 
 One approach to upload these is to use the `linuxserver/duplicati` docker container to do regular uploads to your preferred service. This is the approach I take so that other services can also be included in some of these uploads. 
 
-An example configuration to use in a docker-compose.yml file would look like:
+### Example Configuration
 
 ```
   duplicati:
