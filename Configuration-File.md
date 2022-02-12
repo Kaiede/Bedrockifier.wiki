@@ -6,10 +6,18 @@ containers:
     - name: <container name>
       worlds:
         - <world path>
+        - …
+      extras:
+        - <folder path>
+        - …
   java:
     - name: <container name>
       worlds:
         - <world path>
+        - …
+      extras:
+        - <folder path>
+        - …
 schedule:
   daily: <time of day>
   interval: <interval>
@@ -33,9 +41,13 @@ ownership:
 
 This section lists all the servers to be backed up, and informs the tool how to talk to docker, and where to find the worlds. It is split into `bedrock` and `java`. Put Bedrock servers under `bedrock` and Java servers under `java` and it will properly back each type up in the correct way.
 
+In addition to backing up the worlds themselves, additional folders for the server can be backed up. The common use for this is wanting to back up log files or installed resource/behavior packs or mods. These get backed up as a separate “Container.extras” zip file next to the worlds themselves. 
+
 * `<container name>`: This is the name of the docker container to be backed up. Something like `minecraft_server` as an example. It needs to match the name visible in `docker ps`, or the `container_name` setting in docker-compose.yml. 
 
 * `<world path>`: This is the internal path to the world folder you want to backup. For example, if you mapped `/opt/bedrock/server` to `/server` in your `docker-compose.yml`, then this path should be `/server/worlds/<MyWorldName>`
+
+* `<folder path>`: For extras, this is any folder you want to backup that isn’t part of any world. Using an example where a Java server is mapped to `/server`, and you wanted to backup the logs and mods folders, you would simply add `/server/logs` and `/server/mods` to the list under **extras**. 
 
 ### Schedule
 
