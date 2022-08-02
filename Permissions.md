@@ -1,10 +1,10 @@
-Permissions in simple cases can be handled automatically, but in many cases, there is a need for users to configure the permissions manually.
+Permissions by default are to run the container as the user and group of your backups folder. This prevents the service from running as root, but it does mean you will need to configure permissions for your specific situation.
 
 ### Default Behavior
 
 The service uses a tool called `entrypoint-demoter` to avoid running the service as root. By default it will automatically demote the service to the user and group that owns your backups directory.
 
-In many cases you can use a regular user that has been added to the docker group (ex. `me:docker`). This is how I setup my own servers. It makes things easier when you want to restore backups or otherwise manage the backups manually, as you can do it as a non-root user. 
+In many cases you can use a regular user that has been added to the docker group (ex. `me:docker`). This is how I setup my own servers on Ubuntu VMs and similar hosts. It makes things easier when you want to restore backups or otherwise manage the backups manually, as you can do it as a non-root user. 
 
 ### Overriding User/Group of the Backup Tool
 
