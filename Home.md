@@ -61,9 +61,9 @@ Currently, `tty: true` is required to get the full logs from the service.
 
 ### Configure Permissions
 
-In many cases, the default behavior of having the user and group set from your `/backups` folder will work fine and is recommended. In this case, the backups folder should be owned by an account with the ability to attach to docker containers, and be part of the docker group (ex. `me:docker`)
+In many cases, the default behavior of having the user and group set from your `/backups` folder will work fine and is recommended. The backups folder should be owned by an account with the ability to attach to docker containers, and be part of the docker group (ex. `me:docker`). See “Manage Docker as a non-root user” in the [post-installation steps](https://docs.docker.com/engine/install/linux-postinstall/) documentation for Docker on how to do this.
 
-See [Permissions](Permissions) for more details.
+See [Permissions](Permissions) for more details on what is possible.
 
 ### Configure Backup Service
 
