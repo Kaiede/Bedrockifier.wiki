@@ -4,7 +4,7 @@ Permissions by default are to run the container as the user and group of your ba
 
 The service uses a tool called `entrypoint-demoter` to avoid running the service as root. By default it will automatically demote the service to the user and group that owns your backups directory.
 
-In many cases you can use a regular user that has been added to the docker group (ex. `me:docker`). This is how I setup my own servers on Ubuntu VMs and similar hosts. It makes things easier when you want to restore backups or otherwise manage the backups manually, as you can do it as a non-root user. 
+In many cases you can use a regular user that has been added to the docker group (ex. `me:docker`). This is how I setup my own servers on Ubuntu VMs and similar hosts. It makes things easier when you want to restore backups or otherwise manage the backups manually, as you can do it as a non-root user. See “Manage Docker as a non-root user” in the [post-installation steps](https://docs.docker.com/engine/install/linux-postinstall/) documentation for Docker on how to do this.
 
 ### Overriding User/Group of the Backup Tool
 
