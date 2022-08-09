@@ -31,7 +31,7 @@ Once the options are set on your server container(s), you will want to add anoth
 ```
   backup:
     image: kaiede/minecraft-bedrock-backup
-    name: minecraft_backup
+    container_name: minecraft_backup
     restart: always
     depends_on:
       - "bedrock_server"
@@ -44,7 +44,7 @@ Once the options are set on your server container(s), you will want to add anoth
       - /opt/bedrock/server:/server
 ```
 
-The service should always depend on all the bedrock servers listed in your `docker-compose.yml` file. We want to let the minecraft servers start before taking a backup on launch. It is recommended to set `container_name` for each server that will be backed up for ease of configuration later.
+The service should always depend on all the bedrock servers listed in your `docker-compose.yml` file. We want to let the minecraft servers start before taking a backup on launch. It is recommended to set `container_name ` for each server that will be backed up for ease of configuration later.
 
 In most cases, you only need to configure the timezone for the container, but there are more variables available. [A full list is available here](Docker-Variables).
 
