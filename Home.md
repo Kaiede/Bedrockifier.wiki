@@ -6,7 +6,7 @@ There are a few steps to get started. In this guide, we will be using `docker-co
 
 There are also full examples of a few different configurations available in the [Examples](https://github.com/Kaiede/Bedrockifier/tree/main/Examples) folder for reference.
 
-## Configuring Docker Compose
+# Configuring Docker Compose
 
 First, we want to start with a docker-compose with the Minecraft server you want to use. itzg's containers are recommended, and you can find more details in the documentation available for those containers if you haven't already configured your server:
 
@@ -38,7 +38,7 @@ services:
       - /minecraft/public:/public
 ```
 
-## Configuring Backup Service
+# Configuring Backup Service
 
 Now that the backup 
 
@@ -94,11 +94,11 @@ The above will keep all backups going back 2 days, and keep one backup per day g
 
 For more details on what the `config.yml` can do, see '[Configuration File](./Configuration-File)'.
 
-## Configuring Each Container for Communication/Backup
+# Configuring Each Container for Communication/Backup
 
 There are multiple ways to configure a container starting with 1.3. SSH and RCON are recommended as they are neutral to the container platform you use. Docker can be used as well, but it is no longer recommended. SSH works with both Bedrock and Java, while RCON only works with Java. RCON also doesn't support listening to server events, and so only supports interval/daily backups. If you want full functionality, SSH is the top recommendation.
 
-### SSH
+## SSH
 
 SSH is only supported on itzg's containers at this point in time, and is supported on both Bedrock and Java. It was added to support the 1.3 release of Bedrockifier. By default, these containers will write out a `.env` and `.yaml` file into the /data volume with a random password that's regenerated each time the server starts. Bedrockifier can read the yaml file for you, so you don't have to set any password in your config files. On Java this is `.rcon-cli.yaml` (same as for RCON), while on Bedrock it is `.remote-console.yaml` 
 
@@ -157,7 +157,7 @@ containers:
         - /public/PublicSMP
 ```
 
-### RCON (Java Only)
+## RCON (Java Only)
 
 RCON uses the built-in RCON support of the Java Minecraft server. The limitation is that this only works for interval/daily backups, and cannot be used to backup the container based on when users log in or out. When using itzg's container, it will generate a random RCON password by default and write it out to `.rcon-cli.yaml` and `.rcon-cli.env`. We can use the yaml file to pass along the password to the backup service without having to enter it into our configuration files, and is highly recommended.
 
@@ -195,7 +195,7 @@ containers:
         - /java_public/PublicSMP
 ```
 
-### Docker (Not Recommended)
+## Docker (Not Recommended)
 
 Originally, Bedrockifier used Docker to communicate with the containers and issue commands. However, it is the most complex way to go about doing this of the three options. The above options were added to make things simpler and should be used unless there is a very good reason not to. 
 
