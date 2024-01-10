@@ -52,7 +52,7 @@ In addition to backing up the worlds themselves, additional folders for the serv
 
 * `<container name>`: This is the name of the docker container to be backed up. Something like `minecraft_server` as an example. When using Docker to communicate with the server, it needs to match the name visible in `docker ps`, or the `container_name` setting in docker-compose.yml. If using the `ssh` or `rcon` option, this can be any name you like.
 
-* `rcon` and `ssh`: These tell the backup service to use either RCON or SSH instead of Docker to connect to the Minecraft server. The address/port is in the form of 'hostname:port', e.g. 'minecraft:2222' for SSH, or 'minecraft:25575' for RCON. 
+* `rcon` and `ssh`: These tell the backup service to use either RCON or SSH instead of Docker to connect to the Minecraft server. The address/port is in the form of 'hostname:port', e.g. 'minecraft:2222' for SSH, or 'minecraft:25575' for RCON. When using docker-compose, the hostname can be the service name given. 
 
 * `password` or `passwordFile`: One of these must be set if `rcon` or `ssh` is used. This is the password used to connect to the RCON/SSH server. When using `passwordFile`, it's expected to be a YAML file in the same format that itzg's Minecraft containers use. That is, a YAML file with a single root `password` key that has a string value with the password in it (`password: <password>`). 
 
