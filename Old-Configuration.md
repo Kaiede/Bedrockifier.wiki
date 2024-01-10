@@ -63,7 +63,15 @@ Currently, `tty: true` is required to get the full logs from the service.
 
 In many cases, the default behavior of having the user and group set from your `/backups` folder will work fine and is recommended. The backups folder should be owned by an account with the ability to attach to docker containers, and be part of the docker group (ex. `me:docker`). See “Manage Docker as a non-root user” in the [post-installation steps](https://docs.docker.com/engine/install/linux-postinstall/) documentation for Docker on how to do this.
 
-See [Permissions](Permissions) for more details on what is possible.
+#### Default Behavior
+
+The service uses a tool called entrypoint-demoter to avoid running the service as root. By default it will automatically demote the service to the user and group that owns your backups directory.
+
+In many cases you can use a regular user that has been added to the docker group (ex. me:docker). This is how I setup my own servers on Ubuntu VMs and similar hosts. It makes things easier when you want to restore backups or otherwise manage the backups manually, as you can do it as a non-root user. See “Manage Docker as a non-root user” in the [post-installation steps](https://docs.docker.com/engine/install/linux-postinstall/) documentation for Docker on how to do this.
+
+#### Overriding User/Group of the Backup Tool
+
+In cases where you need to override the user and group that is picked for you by entrypoint-demoter. The user must be part of the docker group, or otherwise have access to attach to the server containers. This also will have problems when running Docker rootless. To do the override, set the UID and GID environment variables in your docker-compose.yml file.
 
 ### Configure Backup Service
 
