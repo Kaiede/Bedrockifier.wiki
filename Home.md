@@ -199,4 +199,4 @@ containers:
 
 Originally, Bedrockifier used Docker to communicate with the containers and issue commands. However, it is the most complex way to go about doing this of the three options. The above options were added to make things simpler and should be used unless there is a very good reason not to. 
 
-To get at the old documentation for Docker configuration, see '[Old Docker Configuration](./Old-Docker-Configuration)'
+To get at the old documentation for Docker configuration, see '[Old Configuration](./Old-Configuration)'
