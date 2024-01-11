@@ -40,7 +40,7 @@ services:
 
 # Configuring Backup Service
 
-Now that the backup 
+Now that the backup service is defined in the composed docker app, we need to configure the service by creating a `config.yml` in our backups folder.
 
 In the above example, we are writing the backups to `/minecraft/backups` on the host, and so we need to create our configuration file at `/minecraft/backups/config.yml`. Inside that configuration file, we need to tell the service where to find the worlds it will backup, and how often to do the backups. All configuration files are made up of three sections: `containers`, `schedule` and `trim`. 
 
