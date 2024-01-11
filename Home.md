@@ -22,7 +22,7 @@ services:
   public:
     # ... my SMP config is here ...
   
-    backup:
+  backup:
     image: kaiede/minecraft-bedrock-backup
     restart: always
     depends_on:
