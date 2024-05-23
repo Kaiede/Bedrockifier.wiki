@@ -1,8 +1,10 @@
 Bedrockifier doesn't handle uploading files to cloud services for you, instead focusing on making the snapshots accessible for local restores in the case of a corrupted world.
 
-One approach to upload these is to use the `linuxserver/duplicati` docker container to do regular uploads to your preferred service. This is the approach I take so that other services can also be included in some of these uploads. 
+One approach is to store the backups somewhere that you upload automatically. Such as a share on a NAS that is automatically synced off-site. Docker (and compose) can create volumes by mounting NFS or CIFS shares, and this can be mapped to your `/data` directory for the backup container. Just take care to handle secrets such as the share username/password securely.
 
-### Example Configuration
+Another approach to upload these is to use the `linuxserver/duplicati` docker container to do regular uploads to your preferred service. This is the approach I take so that other services can also be included in some of these uploads. 
+
+### Example Duplicati Configuration
 
 ```
   duplicati:
