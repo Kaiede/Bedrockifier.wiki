@@ -1,3 +1,5 @@
+**Updated for v1.3.1**
+
 There are a few steps to get started. In this guide, we will be using `docker-compose` to configure the docker containers as a group. If you are using something other than `docker-compose`, this guide may still be a useful reference, but will not have step-by-step instructions. 
 
 * Add backup container
@@ -32,17 +34,19 @@ services:
         # Without this, your log timestamps will be in the GMT timezone.
         TZ: "America/Los_Angeles"
     volumes:
-      # Map your backups folder info /backups
-      - /minecraft/backups:/backups
+      # (Optional) Map a configuration folder separately from the backups.
+      # - /minecraft/backup-config:/config
+      # Map your backups folder into /data
+      - /minecraft/backups:/data
       # Map your server's data folder wherever you like
       - /minecraft/public:/public
 ```
 
 # Configuring Backup Service
 
-Now that the backup service is defined in the composed docker app, we need to configure the service by creating a `config.yml` in our backups folder.
+Now that the backup service is defined in the composed docker app, we need to configure the service by creating a `config.yml` and expose it to the service. If you map a folder or volume to `/config`, then the service will look for `/config/config.yml`. Otherwise it will fall back to `/data/config.yml`. This file must be provided
 
-In the above example, we are writing the backups to `/minecraft/backups` on the host, and so we need to create our configuration file at `/minecraft/backups/config.yml`. Inside that configuration file, we need to tell the service where to find the worlds it will backup, and how often to do the backups. All configuration files are made up of three sections: `containers`, `schedule` and `trim`. 
+Inside that configuration file, we need to tell the service where to find the worlds it will backup, and how often to do the backups. All configuration files are made up of three sections: `containers`, `schedule` and `trim`. 
 
 ```
 containers:
@@ -104,7 +108,7 @@ SSH is only supported on itzg's containers at this point in time, and is support
 
 The first step is to enable SSH in your docker-compose.yml:
 
-* Expose the `2222` port to other containers, but not the public network.
+* Expose the `2222` port to other containers, but not the public network, if necessary.
 * Set the `ENABLE_SSH` variable to true on the minecraft server container.
 * Make note of the _name_ of the service in your compose.yml.
 
@@ -121,7 +125,7 @@ services:
     image: itzg/minecraft-bedrock-server
     # ... etc ...
     expose:
-      # This will expose the SSH port _only_ to other services in this compose file
+      # This is a reminder that this port is exposed to other containers in this compose file.
       - 2222
     environment:
       ENABLE_SSH: "TRUE"     
