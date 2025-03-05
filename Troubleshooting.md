@@ -1,5 +1,3 @@
-# Troubleshooting
-
 Not everything goes perfectly, and some issues are hit in the process of getting your setup running. Here are some errors that have been reported with steps you can take to fix.
 
 ## The operation could not be completed. The volume is read only.
