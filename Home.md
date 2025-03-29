@@ -1,6 +1,6 @@
 **Updated for v1.3.1**
 
-There are a few steps to get started. In this guide, we will be using `docker-compose` to configure the docker containers as a group. If you are using something other than `docker-compose`, this guide may still be a useful reference, but will not have step-by-step instructions. 
+There are a few steps to get started. In this guide, we will be using `docker-compose` to configure the docker containers as a group. If you are using something other than `docker-compose`, this guide may still be a useful reference, but will not have step-by-step instructions.
 
 * Add backup container
 * Configure the service's schedule and trim settings
@@ -23,7 +23,7 @@ version: '3.7'
 services:
   public:
     # ... my SMP config is here ...
-  
+
   backup:
     image: kaiede/minecraft-bedrock-backup
     restart: always
@@ -46,7 +46,7 @@ services:
 
 Now that the backup service is defined in the composed docker app, we need to configure the service by creating a `config.yml` and expose it to the service. If you map a folder or volume to `/config`, then the service will look for `/config/config.yml`. Otherwise it will fall back to `/data/config.yml`. This file must be provided
 
-Inside that configuration file, we need to tell the service where to find the worlds it will backup, and how often to do the backups. All configuration files are made up of three sections: `containers`, `schedule` and `trim`. 
+Inside that configuration file, we need to tell the service where to find the worlds it will backup, and how often to do the backups. All configuration files are made up of three sections: `containers`, `schedule` and `trim`.
 
 ```
 containers:
@@ -73,7 +73,7 @@ schedule:
 # Whenever a player logs in or out. Limit backups to once every 3 hours
 schedule:
   onPlayerLogin: true
-  onPlayerLogout: true 
+  onPlayerLogout: true
   minInterval: 3h
 
 # Whenever the last player logs out, limited to every 3 hours. Plus at 1AM
@@ -94,7 +94,7 @@ trim:
   minKeep: 2
 ```
 
-The above will keep all backups going back 2 days, and keep one backup per day going back 14 days after that. Any world will keep at least two backups. So if I have a world that I haven't used in a month, the last two backups kept from that world will always remain unless I remove them manually.  
+The above will keep all backups going back 2 days, and keep one backup per day going back 14 days after that. Any world will keep at least two backups. So if I have a world that I haven't used in a month, the last two backups kept from that world will always remain unless I remove them manually.
 
 For more details on what the `config.yml` can do, see '[Configuration File](./Configuration-File)'.
 
@@ -104,7 +104,7 @@ There are multiple ways to configure a container starting with 1.3. SSH and RCON
 
 ## SSH
 
-SSH is only supported on itzg's containers at this point in time, and is supported on both Bedrock and Java. It was added to support the 1.3 release of Bedrockifier. By default, these containers will write out a `.env` and `.yaml` file into the /data volume with a random password that's regenerated each time the server starts. Bedrockifier can read the yaml file for you, so you don't have to set any password in your config files. On Java this is `.rcon-cli.yaml` (same as for RCON), while on Bedrock it is `.remote-console.yaml` 
+SSH is only supported on itzg's containers at this point in time, and is supported on both Bedrock and Java. It was added to support the 1.3 release of Bedrockifier. By default, these containers will write out a `.env` and `.yaml` file into the /data volume with a random password that's regenerated each time the server starts. Bedrockifier can read the yaml file for you, so you don't have to set any password in your config files. On Java this is `.rcon-cli.yaml` (same as for RCON), while on Bedrock it is `.remote-console.yaml`
 
 The first step is to enable SSH in your docker-compose.yml:
 
@@ -120,7 +120,7 @@ services:
     # ... etc ...
     volumes:
       - /minecraft/public:/public
-  
+
   public:
     image: itzg/minecraft-bedrock-server
     # ... etc ...
@@ -128,7 +128,7 @@ services:
       # This is a reminder that this port is exposed to other containers in this compose file.
       - 2222
     environment:
-      ENABLE_SSH: "TRUE"     
+      ENABLE_SSH: "TRUE"
       # ... server variables ...
     # ... etc ...
 ```
@@ -139,10 +139,10 @@ The second step is to configure the container in your config.yaml for Bedrockifi
 containers:
   bedrock:
     - name: bedrock_public
-      # The hostname here is the name of the service in the compose YML. 
-      ssh: public:2222 
+      # The hostname here is the name of the service in the compose YML.
+      ssh: public:2222
       # itzg writes out the password as yaml to the root of /data
-      passwordFile: /public/.remote-console.yaml 
+      passwordFile: /public/.remote-console.yaml
       worlds:
         - /public/worlds/PublicSMP
 ```
@@ -153,10 +153,10 @@ While an example Java container configured similarly looks like this:
 containers:
   java:
     - name: java_public
-      # The hostname here is the name of the service in the compose YML. 
+      # The hostname here is the name of the service in the compose YML.
       ssh: public:2222
       # itzg writes out the password as yaml to the root of /data
-      passwordFile: /public/.rcon-cli.yaml 
+      passwordFile: /public/.rcon-cli.yaml
       worlds:
         - /public/PublicSMP
 ```
@@ -165,7 +165,7 @@ containers:
 
 RCON uses the built-in RCON support of the Java Minecraft server. The limitation is that this only works for interval/daily backups, and cannot be used to backup the container based on when users log in or out. When using itzg's container, it will generate a random RCON password by default and write it out to `.rcon-cli.yaml` and `.rcon-cli.env`. We can use the yaml file to pass along the password to the backup service without having to enter it into our configuration files, and is highly recommended.
 
-When configuring `docker-compose.yml`, we need to expose the RCON port to the backup service. Optionally, we can ensure RCON is enabled using the `ENABLE_RCON` variable when using itzg's container. It's enabled by default (unlike SSH), so it's not needed, but I like being explicit in my configuration files. 
+When configuring `docker-compose.yml`, we need to expose the RCON port to the backup service. Optionally, we can ensure RCON is enabled using the `ENABLE_RCON` variable when using itzg's container. It's enabled by default (unlike SSH), so it's not needed, but I like being explicit in my configuration files.
 
 ```
 services:
@@ -173,7 +173,7 @@ services:
     # ... etc ...
     volumes:
       - /minecraft/public:/public
-  
+
   public:
     image: itzg/minecraft-server
     # ... etc ...
@@ -182,7 +182,7 @@ services:
       - 25575
     environment:
       # RCON is enabled by default, but you can be explicit here.
-      ENABLE_RCON: "TRUE"     
+      ENABLE_RCON: "TRUE"
       # ... server variables ...
     # ... etc ...
 ```
@@ -194,13 +194,13 @@ containers:
   java:
     - name: java_public
       rcon: public:25575
-      passwordFile: /java_public/.rcon-cli.yaml 
+      passwordFile: /java_public/.rcon-cli.yaml
       worlds:
         - /java_public/PublicSMP
 ```
 
 ## Docker (Not Recommended)
 
-Originally, Bedrockifier used Docker to communicate with the containers and issue commands. However, it is the most complex way to go about doing this of the three options. The above options were added to make things simpler and should be used unless there is a very good reason not to. 
+Originally, Bedrockifier used Docker to communicate with the containers and issue commands. However, it is the most complex way to go about doing this of the three options. The above options were added to make things simpler and should be used unless there is a very good reason not to.
 
 To get at the old documentation for Docker configuration, see '[Old Configuration](./Old-Configuration)'

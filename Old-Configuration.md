@@ -1,4 +1,4 @@
-There's a couple of steps required to properly configure this service, since it integrates with both docker and the minecraft server containers you are running. You can find a full example of the configuration files in the `Docker/Examples` folder on GitHub. 
+There's a couple of steps required to properly configure this service, since it integrates with both docker and the minecraft server containers you are running. You can find a full example of the configuration files in the `Docker/Examples` folder on GitHub.
 
 * [Note File Locations](#note-file-locations)
 * [Setup docker-compose.yml](#configure-docker-compose-file)
@@ -8,11 +8,11 @@ There's a couple of steps required to properly configure this service, since it 
 
 ### Note File Locations
 
-Backups require access to three locations. Make a note of these. 
+Backups require access to three locations. Make a note of these.
 
-* Your `docker.sock` file. 
+* Your `docker.sock` file.
   * If you don't know how to look this up, run `echo $DOCKER_HOST` this will either be blank, or something like `/run/user/1000/docker.sock`, if it is blank, check to see if `/var/run/docker.sock` exists and use that.
-* Your bedrock server folder. 
+* Your bedrock server folder.
   * This will either be a named volume, or a folder on the host. As an example, we will be using `/opt/bedrock/server`.
 * Where you want to put backups.
   * You will create this yourself. It's recommended to use a host folder. As an example, we will be using `/opt/bedrock/backups`.
@@ -95,17 +95,17 @@ trim:
 
 Containers has two sub-nodes, `bedrock` and `java`. Under each is a list of containers you want to backup. `name` is the name of the docker container and must match the one provided by `docker ps`, or `container_name` in your `docker-compose.yml` file. `worlds` is another list of paths to each world. This path is the backup container's file path to the world. So in the example above, `/opt/bedrock/server/worlds/MyWorld` will become `/server/worlds/MyWorld` in the config file.
 
-Make sure to put each server under the correct heading, as doing live backups is slightly different for each, and the service needs to know which type it is working with. 
+Make sure to put each server under the correct heading, as doing live backups is slightly different for each, and the service needs to know which type it is working with.
 
 > NOTE: The previous "servers" list is supported via backwards-compatibility, but has been deprecated. It's recommended you update to using the containers structure instead.
 
-The schedule section is how you define the triggers that cause the service to backup your worlds. The simplest schedule is to just backup on an `interval`. This can be set to be in terms of seconds, minutes or hours. So `600s`, `60m` or `3h` are all valid ways to specify the interval. Other triggers can be a specific time of day, or player logins and logouts. A full set of details on scheduling options are [available here](Configuration-File#schedule) 
+The schedule section is how you define the triggers that cause the service to backup your worlds. The simplest schedule is to just backup on an `interval`. This can be set to be in terms of seconds, minutes or hours. So `600s`, `60m` or `3h` are all valid ways to specify the interval. Other triggers can be a specific time of day, or player logins and logouts. A full set of details on scheduling options are [available here](Configuration-File#schedule)
 
-The basic trim settings above will keep backups for 14 days, only keep 1 backup per day after 2 days, and always keep a minimum of 2 backups per world. Trimming is [discussed in detail here](Configuration-File). 
+The basic trim settings above will keep backups for 14 days, only keep 1 backup per day after 2 days, and always keep a minimum of 2 backups per world. Trimming is [discussed in detail here](Configuration-File).
 
 ### Run
 
-Run `docker-compose up` once the above steps are done to verify via the console that the first backup is successful. Then you can stop the containers and restart them using `docker-compose start` to run them in the background like you normally would. 
+Run `docker-compose up` once the above steps are done to verify via the console that the first backup is successful. Then you can stop the containers and restart them using `docker-compose start` to run them in the background like you normally would.
 
 ### Restoring Backups
 

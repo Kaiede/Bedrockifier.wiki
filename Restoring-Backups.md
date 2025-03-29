@@ -15,7 +15,7 @@ In this example, /opt/minecraft/bedrock-server is the data folder for the minecr
 
 ### Java
 
-Java backups follow the same format that the client uses for backups made of single-player worlds. It is a zip file with a single folder inside, with the name of the world. Inside the folder is the world contents. 
+Java backups follow the same format that the client uses for backups made of single-player worlds. It is a zip file with a single folder inside, with the name of the world. Inside the folder is the world contents.
 
 * docker-compose stop
 * cd /opt/minecraft/java-server/
@@ -24,7 +24,7 @@ Java backups follow the same format that the client uses for backups made of sin
 * docker-compose start
 * Delete MyWorld.bak once everything is confirmed working
 
-In this example, /opt/minecraft/java-server is the data folder for the Minecraft server container, and /opt/minecraft/backups is the backup folder for the backup container. 
+In this example, /opt/minecraft/java-server is the data folder for the Minecraft server container, and /opt/minecraft/backups is the backup folder for the backup container.
 
 ### Future Improvements
 
